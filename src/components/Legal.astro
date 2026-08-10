@@ -1,0 +1,46 @@
+---
+interface LegalSection {
+  title: string
+  paragraphs?: string[]
+  bullets?: string[]
+}
+
+interface Props {
+  kicker: string
+  title?: string
+  intro: string
+  updated: string
+  sections: LegalSection[]
+}
+
+const { kicker, title, intro, updated, sections } = Astro.props
+---
+
+<section class="legal-hero">
+  <div class="container">
+    <p class="label">{kicker}</p>
+    <h1>{title}</h1>
+    <p class="legal-hero-text">{intro}</p>
+  </div>
+</section>
+
+<section class="legal-body">
+  <div class="container">
+    <div class="legal-sections">
+      {sections.map((section) => (
+        <div class="legal-section">
+          <h2>{section.title}</h2>
+          {section.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+          {section.bullets && (
+            <ul>
+              {section.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))}
+      <p class="legal-updated">Actualizado: {updated}</p>
+    </div>
+  </div>
+</section>

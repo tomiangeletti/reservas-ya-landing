@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Header from '../components/Header.astro'
+import CardPlan from '../components/CardPlan.astro'
+import Footer from '../components/Footer.astro'
+import { plans } from '../data/plans'
+
+const title = 'Planes — Reservas Ya'
+const description =
+  'Elegí el plan de Reservas que mejor se adapte a tu club. Pago único, sin sorpresas.'
+---
+
+<Layout title={title} description={description}>
+  <div class="site">
+    <div class="announcement">
+      <b>NEW</b> Reservas para clubes que quieren dejar de perseguir
+      confirmaciones <span aria-hidden="true">&rarr;</span>
+    </div>
+
+    <Header />
+
+    <main>
+      <section class="plans-hero">
+        <div class="container">
+          <p class="label">05 / Los planes</p>
+          <h1>
+            Un plan simple, <span class="blue">pago único.</span>
+          </h1>
+          <p class="plans-hero-text">
+            Elegí el plan que mejor se adapte a tu club. Sin contratos
+            escondidos: pagás una vez y el sistema queda en funcionamiento.
+          </p>
+        </div>
+      </section>
+
+      <section class="plans-section">
+        <div class="container plans-grid">
+          {plans.map((plan) => (
+            <CardPlan
+              title={plan.title}
+              precio={plan.precio}
+              descripcion={plan.descripcion}
+              features={plan.features}
+              destacado={plan.destacado}
+              nota={plan.nota}
+            />
+          ))}
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </div>
+</Layout>

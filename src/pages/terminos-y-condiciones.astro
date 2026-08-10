@@ -1,0 +1,81 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Header from '../components/Header.astro'
+import Legal from '../components/Legal.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Términos y condiciones — Reservas Ya'
+const description =
+  'Las condiciones de uso de la landing de ReservasYa. Información breve sobre el servicio, los planes y el contacto.'
+---
+
+<Layout title={title} description={description}>
+  <div class="site">
+    <div class="announcement">
+      <b>NEW</b> Reservas para clubes que quieren dejar de perseguir
+      confirmaciones <span aria-hidden="true">&rarr;</span>
+    </div>
+
+    <Header />
+
+    <main>
+      <Legal
+        kicker="Legal / Términos"
+        title="Las reglas, en simple."
+        intro="Esta página describe las condiciones de uso de la landing de ReservasYa. El sistema real tiene sus propios términos y condiciones para los clubes."
+        updated="agosto de 2026"
+        sections={[
+          {
+            title: 'Qué es ReservasYa',
+            paragraphs: [
+              'ReservasYa es un sistema de reservas de turnos para clubes. Esta landing es un sitio informativo que presenta el producto y permite contactarnos para contratar el servicio.',
+            ],
+          },
+          {
+            title: 'Planes y precios',
+            paragraphs: [
+              'En esta página se muestran los planes disponibles (Free, Básico y Premium) con su precio de pago único.',
+            ],
+            bullets: [
+              'Los precios están expresados en pesos argentinos y pueden actualizarse.',
+              'La contratación se realiza por WhatsApp, donde se confirman los detalles del plan elegido.',
+              'El plan Free tiene una duración de 14 días.',
+            ],
+          },
+          {
+            title: 'Soporte y contacto',
+            paragraphs: [
+              'Para contratar, consultar o recibir soporte podés escribirnos por WhatsApp.',
+            ],
+          },
+          {
+            title: 'Propiedad intelectual',
+            paragraphs: [
+              'La marca ReservasYa, el logo, los textos y el diseño de esta página son de nuestra propiedad. No podés copiarlos ni usarlos sin autorización.',
+            ],
+          },
+          {
+            title: 'Limitación de responsabilidad',
+            paragraphs: [
+              'Esta landing es informativa. Si bien cuidamos que la información sea correcta, no garantizamos que esté libre de errores. La gestión de reservas y datos dentro del sistema se rige por las condiciones del sistema real.',
+            ],
+          },
+          {
+            title: 'Cambios',
+            paragraphs: [
+              'Podemos modificar estas condiciones cuando sea necesario. La versión vigente es la publicada en esta página.',
+            ],
+          },
+          {
+            title: 'Legislación aplicable',
+            paragraphs: [
+              'Estas condiciones se rigen por la legislación de la República Argentina.',
+            ],
+          },
+        ]}
+      />
+    </main>
+
+    <Footer />
+  </div>
+</Layout>

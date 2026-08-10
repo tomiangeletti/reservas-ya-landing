@@ -1,0 +1,14 @@
+---
+interface Props {
+  href?: string
+}
+
+const { href = '/' } = Astro.props
+---
+
+<a class="logo" href={href}>
+  <span class="logo-mark">
+    <img src="/favicon-ry.svg" alt="ReservasYa" width="27" height="27" />
+  </span>
+  reservas<span>ya</span>
+</a>

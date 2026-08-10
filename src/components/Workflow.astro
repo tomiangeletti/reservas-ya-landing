@@ -1,0 +1,46 @@
+---
+const steps = [
+  {
+    number: '01',
+    title: 'Configurás tu club',
+    description: 'Canchas, horarios, precios y medios de contacto.',
+  },
+  {
+    number: '02',
+    title: 'Compartís tu link',
+    description: 'Tus clientes encuentran disponibilidad al instante.',
+  },
+  {
+    number: '03',
+    title: 'Confirmás y listo',
+    description: 'La seña y la reserva quedan ordenadas.',
+  },
+]
+---
+
+<section class="workflow container reveal" id="como-funciona">
+  <div class="workflow-copy">
+    <p class="label">03 / El recorrido</p>
+    <h2>
+      De elegir un horario a tener el día <span>resuelto.</span>
+    </h2>
+    <p>
+      Reservas saca el trabajo repetitivo del medio para que puedas
+      concentrarte en que tu club funcione bien.
+    </p>
+  </div>
+  <div class="steps">
+    {
+      steps.map((step) => (
+        <div class="step">
+          <span class="step-number">{step.number}</span>
+          <div>
+            <strong>{step.title}</strong>
+            <small>{step.description}</small>
+          </div>
+          <span class="step-arrow">↗</span>
+        </div>
+      ))
+    }
+  </div>
+</section>
