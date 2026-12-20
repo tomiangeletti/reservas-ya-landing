@@ -1,0 +1,40 @@
+---
+import DemoButton from './DemoButton.astro'
+---
+
+<div class="sticky-cta" data-sticky-cta inert>
+  <DemoButton size="lg" class="sticky-button" />
+</div>
+
+<style>
+  .sticky-cta {
+    position: fixed;
+    left: var(--s-200);
+    right: var(--s-200);
+    bottom: calc(var(--s-200) + env(safe-area-inset-bottom, 0px));
+    z-index: 40;
+    opacity: 0;
+    transform: translateY(var(--s-300));
+    pointer-events: none;
+    transition:
+      opacity 500ms var(--ease),
+      transform 500ms var(--ease);
+  }
+
+  .sticky-cta:global(.is-shown) {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .sticky-cta :global(.sticky-button) {
+    width: 100%;
+    box-shadow: 0 16px 40px rgb(0 0 0 / 0.5);
+  }
+
+  @media (min-width: 768px) {
+    .sticky-cta {
+      display: none;
+    }
+  }
+</style>

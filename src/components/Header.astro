@@ -1,15 +1,112 @@
 ---
 import Logo from './Logo.astro'
+import { DEMO_URL } from '../lib/site'
+
+interface Props {
+  home?: boolean
+}
+
+const { home = true } = Astro.props
+const base = home ? '' : '/'
+
+const links = [
+  { href: `${base}#como-funciona`, label: 'Cómo funciona' },
+  { href: `${base}#panel`, label: 'El panel' },
+  { href: `${base}#funciones`, label: 'Funciones' },
+  { href: `${base}#preguntas`, label: 'Preguntas' },
+]
 ---
 
-<div class="container">
-  <header class="topbar">
+<header class="site-header">
+  <nav class="nav" aria-label="Principal">
     <Logo />
-    <nav class="menu" aria-label="Navegación principal">
-      <a href="#producto">Producto</a>
-      <a href="#funciones">Funciones</a>
-      <a href="#como-funciona">Cómo funciona</a>
-      <a class="menu-button" href="/planes">Empezar &rarr;</a>
-    </nav>
-  </header>
-</div>
+    <ul class="nav-links">
+      {links.map((link) => (
+        <li>
+          <a class="title-4" href={link.href}>{link.label}</a>
+        </li>
+      ))}
+    </ul>
+    <a class="nav-cta button-sm" href={DEMO_URL} target="_blank" rel="noopener">
+      Demo<span class="visually-hidden"> por WhatsApp</span>
+    </a>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: var(--s-100);
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    padding-inline: var(--s-200);
+    pointer-events: none;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--s-300);
+    padding: var(--s-75) var(--s-75) var(--s-75) var(--s-200);
+    border: 1px solid var(--border);
+    border-radius: var(--r-2xl);
+    background: rgb(24 24 24 / 0.72);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    pointer-events: auto;
+  }
+
+  .nav-links {
+    display: none;
+    gap: var(--s-50);
+  }
+
+  .nav-links a {
+    display: block;
+    padding: var(--s-75) var(--s-100);
+    border-radius: var(--r-lg);
+    color: var(--muted);
+    transition:
+      color 300ms var(--ease),
+      background-color 300ms var(--ease);
+  }
+
+  .nav-links a:hover {
+    color: var(--text);
+    background: var(--raised);
+  }
+
+  /* Outlined on purpose: the filled blue is reserved for the main button. */
+  .nav-cta {
+    padding: var(--s-75) var(--s-100);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    background: var(--panel);
+    transition:
+      background-color 300ms var(--ease),
+      border-color 300ms var(--ease),
+      transform 300ms var(--ease);
+  }
+
+  .nav-cta:hover {
+    background: var(--raised);
+    border-color: var(--faint);
+  }
+
+  .nav-cta:active {
+    transform: scale(0.98);
+  }
+
+  @media (min-width: 900px) {
+    .site-header {
+      top: var(--s-200);
+    }
+
+    .nav-links {
+      display: flex;
+    }
+  }
+</style>

@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+---
+
+<Layout
+  title="Página no encontrada | Reservas ya"
+  description="Esta página no existe."
+  noindex
+>
+  <Header home={false} />
+
+  <main id="contenido" class="not-found container">
+    <p class="mono title-2 muted">404 · turno libre</p>
+    <h1 class="heading-2">Acá no hay nada reservado</h1>
+    <p class="title-2 muted">La página que buscás no existe o cambió de lugar.</p>
+    <a class="back button-md" href="/">Volver al inicio</a>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .not-found {
+    display: grid;
+    justify-items: start;
+    gap: var(--s-200);
+    min-height: 70vh;
+    align-content: center;
+    padding-top: var(--s-900);
+    padding-bottom: var(--s-900);
+  }
+
+  .back {
+    margin-top: var(--s-200);
+    padding: var(--s-75) var(--s-100);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    background: var(--panel);
+    transition: background-color 300ms var(--ease);
+  }
+
+  .back:hover {
+    background: var(--raised);
+  }
+</style>

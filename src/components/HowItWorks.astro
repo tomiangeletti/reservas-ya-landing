@@ -1,0 +1,108 @@
+---
+import { Image } from 'astro:assets'
+import paso1 from '../assets/screenshots/reservar-1-turno.webp'
+import paso2 from '../assets/screenshots/reservar-2-datos.webp'
+import paso3 from '../assets/screenshots/reservar-3-listo.webp'
+
+const steps = [
+  {
+    title: 'Elige su turno',
+    text: 'Entra al link de tu club y elige día, deporte, cancha y horario. Ve el precio antes de seguir.',
+    image: paso1,
+    alt: 'Paso 1 en el celular: selección de día, deporte, cancha y horario, con los horarios ocupados tachados.',
+  },
+  {
+    title: 'Deja su nombre y WhatsApp',
+    text: 'Ve el resumen con el total y cuánto tiene que transferir de seña, y a qué alias.',
+    image: paso2,
+    alt: 'Paso 2 en el celular: resumen de cancha, día, horario y precio, con el alias para la seña y los campos de nombre y WhatsApp.',
+  },
+  {
+    title: 'Te manda el comprobante',
+    text: 'Un botón abre WhatsApp con el mensaje ya armado. El turno queda pendiente hasta que confirmás la seña.',
+    image: paso3,
+    alt: 'Paso 3 en el celular: reserva pendiente de seña, con el botón para enviar el comprobante por WhatsApp.',
+  },
+]
+---
+
+<section id="como-funciona" class="section how" aria-labelledby="how-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow caption-1">Así reserva tu cliente</p>
+      <h2 id="how-title" class="heading-2">Sin app. Sin cuenta.<br />Desde el celular.</h2>
+      <p class="title-2 muted">
+        Le pasás el link de tu club una vez. Después reserva solo, a la hora que quiera.
+      </p>
+    </div>
+  </div>
+
+  <ol class="steps container" aria-label="Pasos para reservar">
+    {steps.map((step, index) => (
+      <li class="step reveal" style={`--delay: ${index * 100}ms`}>
+        <div class="phone">
+          <Image
+            src={step.image}
+            alt={step.alt}
+            widths={[260, 390, 520, 780]}
+            sizes="(min-width: 1024px) 320px, 260px"
+          />
+        </div>
+        <div class="step-copy">
+          <span class="step-number mono caption-1" aria-hidden="true">0{index + 1}</span>
+          <h3 class="heading-6">{step.title}</h3>
+          <p class="body-3 muted">{step.text}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  /* Mobile: swipe between steps without any JS. */
+  .steps {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 260px;
+    gap: var(--s-300);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    padding-bottom: var(--s-200);
+    scrollbar-width: none;
+  }
+
+  .steps::-webkit-scrollbar {
+    display: none;
+  }
+
+  .step {
+    display: grid;
+    align-content: start;
+    gap: var(--s-300);
+    scroll-snap-align: start;
+  }
+
+  .step-copy {
+    display: grid;
+    gap: var(--s-75);
+  }
+
+  .step-number {
+    color: var(--green);
+  }
+
+  @media (min-width: 900px) {
+    .steps {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--s-500);
+      overflow: visible;
+      padding-bottom: 0;
+    }
+
+    .step .phone {
+      max-width: 320px;
+    }
+  }
+</style>

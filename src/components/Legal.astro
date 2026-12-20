@@ -6,41 +6,76 @@ interface LegalSection {
 }
 
 interface Props {
-  kicker: string
-  title?: string
+  title: string
   intro: string
   updated: string
   sections: LegalSection[]
 }
 
-const { kicker, title, intro, updated, sections } = Astro.props
+const { title, intro, updated, sections } = Astro.props
 ---
 
-<section class="legal-hero">
-  <div class="container">
-    <p class="label">{kicker}</p>
-    <h1>{title}</h1>
-    <p class="legal-hero-text">{intro}</p>
-  </div>
-</section>
+<article class="legal container">
+  <header class="legal-head">
+    <a class="back caption-1" href="/">← Volver al inicio</a>
+    <h1 class="heading-2">{title}</h1>
+    <p class="title-2 muted">{intro}</p>
+  </header>
 
-<section class="legal-body">
-  <div class="container">
-    <div class="legal-sections">
-      {sections.map((section) => (
-        <div class="legal-section">
-          <h2>{section.title}</h2>
-          {section.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
-          {section.bullets && (
-            <ul>
-              {section.bullets.map((bullet) => (
-                <li>{bullet}</li>
-              ))}
-            </ul>
-          )}
-        </div>
-      ))}
-      <p class="legal-updated">Actualizado: {updated}</p>
-    </div>
+  <div class="legal-sections">
+    {sections.map((section) => (
+      <section class="legal-section">
+        <h2 class="heading-6">{section.title}</h2>
+        {section.paragraphs?.map((paragraph) => <p class="body-3 muted">{paragraph}</p>)}
+        {section.bullets && (
+          <ul>
+            {section.bullets.map((bullet) => (
+              <li class="body-3 muted">{bullet}</li>
+            ))}
+          </ul>
+        )}
+      </section>
+    ))}
+    <p class="caption-2 muted">Actualizado: {updated}</p>
   </div>
-</section>
+</article>
+
+<style>
+  .legal {
+    max-width: calc(720px + var(--gutter) * 2);
+    padding-top: calc(var(--s-900) + var(--s-400));
+    padding-bottom: var(--s-900);
+  }
+
+  .legal-head {
+    display: grid;
+    gap: var(--s-200);
+    margin-bottom: var(--s-700);
+  }
+
+  .back {
+    color: var(--muted);
+    transition: color 300ms var(--ease);
+  }
+
+  .back:hover {
+    color: var(--text);
+  }
+
+  .legal-sections {
+    display: grid;
+    gap: var(--s-500);
+  }
+
+  .legal-section {
+    display: grid;
+    gap: var(--s-100);
+  }
+
+  .legal-section ul {
+    display: grid;
+    gap: var(--s-75);
+    padding-left: var(--s-300);
+    list-style: disc;
+  }
+</style>

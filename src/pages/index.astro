@@ -2,34 +2,62 @@
 import Layout from '../layouts/Layout.astro'
 import Header from '../components/Header.astro'
 import Hero from '../components/Hero.astro'
-import Ticker from '../components/Ticker.astro'
-import Intro from '../components/Intro.astro'
+import Problem from '../components/Problem.astro'
+import HowItWorks from '../components/HowItWorks.astro'
+import Tagline from '../components/Tagline.astro'
+import Panel from '../components/Panel.astro'
 import Features from '../components/Features.astro'
-import Workflow from '../components/Workflow.astro'
-import Showcase from '../components/Showcase.astro'
+import Faq from '../components/Faq.astro'
 import FinalCta from '../components/FinalCta.astro'
 import Footer from '../components/Footer.astro'
+import StickyCta from '../components/StickyCta.astro'
+import { faqs } from '../lib/faq'
+import { SITE_NAME, SITE_URL } from '../lib/site'
+
+const title = 'Sistema de reservas de turnos para canchas de pádel y fútbol | Reservas ya'
+const description =
+  'Tus clientes reservan solos desde el celular, sin app ni cuenta. Señas por transferencia, turnos fijos y un panel con todas tus canchas. Para complejos deportivos de La Plata.'
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: SITE_NAME,
+    url: SITE_URL,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    inLanguage: 'es-AR',
+    description,
+    areaServed: 'La Plata, Buenos Aires, Argentina',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  },
+]
 ---
 
-<Layout>
-  <div class="site">
-    <div class="announcement">
-      <b>NEW</b> Reservas para clubes que quieren dejar de perseguir
-      confirmaciones <span aria-hidden="true">&rarr;</span>
-    </div>
+<Layout title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
 
-    <Header />
+  <Header />
 
-    <main>
-      <Hero />
-      <Ticker />
-      <Intro />
-      <Features />
-      <Workflow />
-      <Showcase />
-      <FinalCta />
-    </main>
+  <main id="contenido">
+    <Hero />
+    <Problem />
+    <HowItWorks />
+    <Tagline />
+    <Panel />
+    <Features />
+    <Faq />
+    <FinalCta />
+  </main>
 
-    <Footer />
-  </div>
+  <Footer />
+  <StickyCta />
 </Layout>

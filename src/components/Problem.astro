@@ -1,0 +1,86 @@
+---
+const messages = [
+  { time: '07:42', text: '¿Tenés cancha hoy a las 20?' },
+  { time: '11:15', text: 'Te paso la seña más tarde.' },
+  { time: '14:03', text: '¿La de las 21 sigue libre?' },
+  { time: '20:00', text: 'Nadie vino a la de las 20.', missed: true },
+  { time: '23:47', text: '¿Mañana a las 9 hay?' },
+]
+---
+
+<section class="section problem" aria-labelledby="problem-title">
+  <div class="container problem-grid">
+    <div class="section-head reveal">
+      <p class="eyebrow caption-1">El problema</p>
+      <h2 id="problem-title" class="heading-2">Un día cualquiera con el WhatsApp del club</h2>
+      <p class="title-2 muted">
+        Todo eso mientras atendés el buffet, das una clase o intentás cenar.
+      </p>
+    </div>
+
+    <ol class="chat" aria-label="Mensajes de un día típico">
+      {messages.map((message, index) => (
+        <li
+          class:list={['message reveal', { 'is-missed': message.missed }]}
+          style={`--delay: ${index * 80}ms`}
+        >
+          <time class="mono caption-1 muted">{message.time}</time>
+          <p class="body-3">{message.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .problem-grid {
+    display: grid;
+    gap: var(--s-200);
+  }
+
+  .chat {
+    display: grid;
+    gap: var(--s-100);
+  }
+
+  .message {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-200);
+    padding: var(--s-200) var(--s-300);
+    border: 1px solid var(--border);
+    border-radius: var(--r-2xl);
+    background: var(--panel);
+  }
+
+  .message:nth-child(even) {
+    margin-left: var(--s-400);
+  }
+
+  .message.is-missed {
+    border-style: dashed;
+    background: transparent;
+  }
+
+  .message.is-missed p {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--faint);
+  }
+
+  @media (min-width: 1024px) {
+    .problem-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: var(--s-800);
+      align-items: center;
+    }
+
+    .problem-grid .section-head {
+      margin-bottom: 0;
+    }
+
+    .message:nth-child(even) {
+      margin-left: var(--s-700);
+    }
+  }
+</style>

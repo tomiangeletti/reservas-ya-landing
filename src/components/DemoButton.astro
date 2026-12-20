@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro'
+import { DEMO_URL, DEMO_LABEL } from '../lib/site'
+
+interface Props {
+  size?: 'md' | 'lg'
+  class?: string
+}
+
+const { size = 'lg', class: className } = Astro.props
+---
+
+<a
+  class:list={['demo-button', size === 'lg' ? 'button-lg' : 'button-md', className]}
+  href={DEMO_URL}
+  target="_blank"
+  rel="noopener"
+>
+  <Icon name="whatsapp-logo" size={size === 'lg' ? 22 : 20} />
+  {DEMO_LABEL}
+  <span class="visually-hidden">(abre WhatsApp)</span>
+</a>

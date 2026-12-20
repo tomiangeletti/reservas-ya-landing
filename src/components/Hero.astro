@@ -1,38 +1,194 @@
 ---
-import screenShot from '../assets/screenshots/Screenshot 2026-08-09 142046.png'
+import { Image } from 'astro:assets'
+import DemoButton from './DemoButton.astro'
+import Icon from './Icon.astro'
+import reservarTurno from '../assets/screenshots/reservar-1-turno.webp'
 ---
 
-<section class="hero" id="inicio">
-  <div class="hero-copy">
-    <p class="kicker">El sistema operativo de tu club</p>
-    <h1>
-      Menos <span class="blue">mensajes.</span>
-      <br />
-      Más <span class="stroke">turnos.</span>
-    </h1>
-    <p>
-      Reservas convierte tu agenda en un lugar claro: tus clientes eligen, vos
-      confirmás y el día sigue andando.
-    </p>
-    <div class="hero-buttons">
-      <a class="button button-dark" href="#empezar">
-        Ver Reservas <span>&rarr;</span>
-      </a>
-      <a class="button button-plain" href="#como-funciona">
-        Cómo funciona <span>&darr;</span>
-      </a>
-    </div>
-  </div>
-  <div class="hero-art">
-    <span class="star one">✳</span>
-    <span class="star two">✦</span>
-    <div class="hero-screen">
-      <div class="screen-bar">
-        <div class="screen-dots"><i></i><i></i><i></i></div>
-        <span>reservasya.app / reservar</span>
-        <span>LIVE</span>
+<section class="hero" data-hero aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="hero-domain caption-1">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="mono">tuclub.reservas-ya.com.ar</span>
+      </p>
+
+      <h1 id="hero-title" class="heading-1 hero-title">
+        <span class="nowrap">Tus clientes</span> <span class="nowrap">reservan solos,</span> <span class="nowrap">a cualquier hora,</span> <span class="nowrap">sin escribirte.</span>
+      </h1>
+
+      <p class="hero-lead title-2 muted">
+        Tu complejo tiene su propia página de turnos. El jugador elige cancha y
+        horario desde el celular, sin descargar nada, y vos ves todo en un panel.
+      </p>
+
+      <div class="hero-actions">
+        <DemoButton size="lg" />
+        <a class="text-link button-md" href="#como-funciona">
+          Ver cómo funciona
+          <Icon name="arrow-down" size={18} />
+        </a>
       </div>
-      <img class="screen-image" src={screenShot.src} alt="Pantalla de reserva de un turno" />
+
+      <p class="hero-note caption-2 muted">
+        14 días de prueba gratis. Te respondo yo por WhatsApp.
+      </p>
+    </div>
+
+    <div class="hero-visual">
+      <div class="phone hero-phone">
+        <Image
+          src={reservarTurno}
+          alt="Página de reservas de un complejo en el celular: el jugador elige día, deporte, cancha y horario, y ve la seña antes de continuar."
+          widths={[300, 390, 600, 780]}
+          sizes="(min-width: 1024px) 340px, 300px"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+
+      <div class="hero-chip" aria-hidden="true">
+        <span class="chip-dot"></span>
+        <span class="caption-1">Nueva reserva</span>
+        <span class="mono caption-4 muted">Cancha 2 · 21:00</span>
+      </div>
     </div>
   </div>
 </section>
+
+<style>
+  .hero {
+    padding-top: calc(var(--s-900) + var(--s-400));
+    padding-bottom: var(--s-800);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-700);
+    align-items: center;
+  }
+
+  .hero-copy {
+    display: grid;
+    justify-items: start;
+    gap: var(--s-300);
+  }
+
+  .hero-domain {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-75);
+    padding: var(--s-50) var(--s-100);
+    border: 1px solid var(--border);
+    border-radius: var(--r-full);
+    background: var(--panel);
+    color: var(--muted);
+  }
+
+  .dot {
+    width: var(--s-75);
+    height: var(--s-75);
+    border-radius: var(--r-full);
+    background: var(--green);
+  }
+
+  .hero-title {
+    max-width: 680px;
+    padding-bottom: var(--s-50);
+    background: linear-gradient(90deg, #ffffff, #9b9b9b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-lead {
+    max-width: 680px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-200) var(--s-300);
+    margin-top: var(--s-75);
+  }
+
+  .hero-note {
+    margin-top: calc(var(--s-75) * -1);
+  }
+
+  .hero-visual {
+    position: relative;
+    justify-self: center;
+    width: min(300px, 100%);
+  }
+
+  .hero-chip {
+    position: absolute;
+    left: calc(var(--s-600) * -1);
+    bottom: 22%;
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    column-gap: var(--s-75);
+    padding: var(--s-100) var(--s-200);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    background: var(--panel);
+    box-shadow: 0 16px 40px rgb(0 0 0 / 0.45);
+    animation: chip-in 900ms var(--ease) 600ms both;
+  }
+
+  .hero-chip .mono {
+    grid-column: 2;
+  }
+
+  .chip-dot {
+    width: var(--s-75);
+    height: var(--s-75);
+    border-radius: var(--r-full);
+    background: var(--blue);
+  }
+
+  @keyframes chip-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--s-200));
+    }
+  }
+
+  @media (max-width: 479px) {
+    .hero-chip {
+      left: calc(var(--s-200) * -1);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero {
+      padding-top: calc(var(--s-900) + var(--s-600));
+      padding-bottom: var(--s-900);
+    }
+
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--s-800);
+    }
+
+    .hero-visual {
+      width: 340px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-chip {
+      animation-name: chip-fade;
+    }
+
+    @keyframes chip-fade {
+      from {
+        opacity: 0;
+      }
+    }
+  }
+</style>

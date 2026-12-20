@@ -6,9 +6,26 @@ interface Props {
 const { href = '/' } = Astro.props
 ---
 
-<a class="logo" href={href}>
-  <span class="logo-mark">
-    <img src="/favicon-ry.svg" alt="ReservasYa" width="27" height="27" />
-  </span>
-  reservas<span>ya</span>
+<a class="logo title-3" href={href} aria-label="Reservas ya, inicio">
+  <img src="/favicon-ry.svg" alt="" width="28" height="28" />
+  <span>Reservas <span class="logo-ya">ya</span></span>
 </a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-75);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .logo img {
+    border-radius: var(--r-lg);
+  }
+
+  .logo-ya {
+    color: var(--muted);
+  }
+</style>

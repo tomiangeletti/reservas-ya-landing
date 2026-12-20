@@ -1,0 +1,50 @@
+---
+const lines = ['La agenda abierta las 24 horas.', 'A vos solo te queda confirmar la seña.']
+
+let index = 0
+const words = lines.map((line) => line.split(' ').map((word) => ({ word, index: index++ })))
+---
+
+<section class="section tagline" aria-label="En resumen">
+  <div class="container">
+    <p class="tagline-text heading-1">
+      {words.map((line, lineIndex) => (
+        <>
+          {line.map(({ word, index }) => (
+            <>
+              <span class="word" data-word={index}>{word}</span>{' '}
+            </>
+          ))}
+          {lineIndex < words.length - 1 && <br />}
+        </>
+      ))}
+    </p>
+  </div>
+</section>
+
+<style>
+  .tagline {
+    padding-block: var(--s-900);
+  }
+
+  .tagline-text {
+    max-width: 680px;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 1024px) {
+    .tagline {
+      padding-block: calc(var(--s-900) * 1.5);
+    }
+  }
+
+  /* Muted state still meets 3:1 for large text. */
+  html.js .word {
+    color: #6b6b6b;
+    transition: color 600ms var(--ease);
+  }
+
+  html.js .word.is-lit {
+    color: var(--text);
+  }
+</style>

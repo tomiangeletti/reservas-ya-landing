@@ -1,48 +1,138 @@
 ---
 import '../styles/global.css'
+import geistFont from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url'
+import geistMonoFont from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url'
+import { SITE_NAME, SITE_URL } from '../lib/site'
 
 interface Props {
-  title?: string
-  description?: string
+  title: string
+  description: string
+  noindex?: boolean
 }
 
-const {
-  title = 'Reservas Ya',
-  description = 'Reservas: la forma clara de ordenar los turnos de tu club.',
-} = Astro.props
+const { title, description, noindex = false } = Astro.props
+const canonical = new URL(Astro.url.pathname, SITE_URL).href
+const ogImage = new URL('/og.png', SITE_URL).href
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon-ry.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#181818" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon-ry.svg" />
+    <link rel="icon" type="image/png" href="/favicon_ry.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Panel de Reservas ya con el estado de cada cancha en vivo" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preload" href={geistFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={geistMonoFont} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={`
+      @font-face {
+        font-family: 'Geist';
+        font-style: normal;
+        font-display: swap;
+        font-weight: 100 900;
+        src: url(${geistFont}) format('woff2');
+      }
+      @font-face {
+        font-family: 'Geist Mono';
+        font-style: normal;
+        font-display: swap;
+        font-weight: 100 900;
+        src: url(${geistMonoFont}) format('woff2');
+      }
+    `} />
+
     <script is:inline>
       document.documentElement.classList.add('js')
     </script>
+    <slot name="head" />
   </head>
   <body>
+    <a class="skip-link button-sm" href="#contenido">Saltar al contenido</a>
     <slot />
-    <script>
-      const revealItems = document.querySelectorAll('.reveal')
 
-      if ('IntersectionObserver' in window) {
-        const revealObserver = new IntersectionObserver(
+    <script>
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+      // Sections rise and fade in once.
+      const revealItems = document.querySelectorAll('.reveal')
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue
+            entry.target.classList.add('is-visible')
+            observer.unobserve(entry.target)
+          }
+        },
+        { rootMargin: '0px 0px -10% 0px' },
+      )
+      revealItems.forEach((item) => revealObserver.observe(item))
+
+      // Tagline: each word lights up as it crosses a line at 65% of the viewport.
+      const words = document.querySelectorAll<HTMLElement>('[data-word]')
+      if (reduceMotion) {
+        words.forEach((word) => word.classList.add('is-lit'))
+      } else {
+        const wordObserver = new IntersectionObserver(
           (entries, observer) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return
-              entry.target.classList.add('is-visible')
-              observer.unobserve(entry.target)
+            const crossing = entries
+              .filter((entry) => entry.isIntersecting)
+              .map((entry) => entry.target as HTMLElement)
+              .sort((a, b) => Number(a.dataset.word) - Number(b.dataset.word))
+            crossing.forEach((word, index) => {
+              word.style.transitionDelay = `${index * 90}ms`
+              word.classList.add('is-lit')
+              observer.unobserve(word)
             })
           },
-          { threshold: 0.14 },
+          { rootMargin: '0px 0px -35% 0px' },
         )
-        revealItems.forEach((item) => revealObserver.observe(item))
-      } else {
-        revealItems.forEach((item) => item.classList.add('is-visible'))
+        words.forEach((word) => wordObserver.observe(word))
+      }
+
+      // Mobile sticky button: shows once the hero is out of view,
+      // hides again near the final call to action.
+      const sticky = document.querySelector<HTMLElement>('[data-sticky-cta]')
+      const hero = document.querySelector('[data-hero]')
+      const finalCta = document.querySelector('[data-final-cta]')
+      if (sticky && hero && finalCta) {
+        let heroVisible = true
+        let finalVisible = false
+        const update = () => {
+          const show = !heroVisible && !finalVisible
+          sticky.classList.toggle('is-shown', show)
+          sticky.inert = !show
+        }
+        new IntersectionObserver(([entry]) => {
+          heroVisible = entry.isIntersecting
+          update()
+        }).observe(hero)
+        // Stays hidden from the final call to action down, footer included.
+        new IntersectionObserver(([entry]) => {
+          finalVisible = entry.isIntersecting || entry.boundingClientRect.top < 0
+          update()
+        }).observe(finalCta)
       }
     </script>
   </body>

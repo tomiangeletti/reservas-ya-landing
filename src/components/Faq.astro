@@ -1,0 +1,92 @@
+---
+import Icon from './Icon.astro'
+import { faqs } from '../lib/faq'
+---
+
+<section id="preguntas" class="section faq" aria-labelledby="faq-title">
+  <div class="container faq-grid">
+    <div class="section-head reveal">
+      <p class="eyebrow caption-1">Preguntas frecuentes</p>
+      <h2 id="faq-title" class="heading-2">Lo que todos preguntan antes de arrancar</h2>
+    </div>
+
+    <div class="faq-list reveal">
+      {faqs.map((faq) => (
+        <details class="faq-item">
+          <summary class="title-2">
+            <span>{faq.question}</span>
+            <Icon name="plus" size={20} class="faq-icon" />
+          </summary>
+          <p class="body-3 muted">{faq.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-grid {
+    display: grid;
+  }
+
+  .faq-list {
+    border: 1px solid var(--border);
+    border-radius: var(--r-2xl);
+    background: var(--panel);
+  }
+
+  .faq-item + .faq-item {
+    border-top: 1px solid var(--border);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-200);
+    padding: var(--s-200) var(--s-300);
+    cursor: pointer;
+    list-style: none;
+    transition: color 300ms var(--ease);
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover {
+    color: var(--muted);
+  }
+
+  summary:focus-visible {
+    outline-offset: -2px;
+    border-radius: var(--r-2xl);
+  }
+
+  summary :global(.faq-icon) {
+    color: var(--muted);
+    transition: transform 500ms var(--ease);
+  }
+
+  .faq-item[open] summary :global(.faq-icon) {
+    transform: rotate(45deg);
+  }
+
+  .faq-item p {
+    max-width: 640px;
+    padding: 0 var(--s-300) var(--s-300);
+  }
+
+  @media (min-width: 1024px) {
+    .faq-grid {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: var(--s-800);
+      align-items: start;
+    }
+
+    .faq-grid .section-head {
+      position: sticky;
+      top: var(--s-900);
+    }
+  }
+</style>

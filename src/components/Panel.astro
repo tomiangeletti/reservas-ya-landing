@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets'
+import dashboard from '../assets/screenshots/dashboard.webp'
+import grilla from '../assets/screenshots/grilla.webp'
+
+const views = [
+  {
+    url: 'Panel del club · Dashboard',
+    title: 'El día, en vivo',
+    text: 'Qué pasa ahora en cada cancha, qué reservas esperan que confirmes la seña, lo que queda del día y la actividad reciente.',
+    image: dashboard,
+    alt: 'Dashboard del club: ocupación del día, reservas por confirmar con su tiempo para vencer, el estado de cada cancha y la actividad reciente.',
+  },
+  {
+    url: 'Panel del club · Canchas y turnos',
+    title: 'Todas las canchas en una grilla',
+    text: 'Cada cancha con sus turnos del día. Tocás un horario libre para cargar una reserva o un turno fijo.',
+    image: grilla,
+    alt: 'Grilla de canchas por día: fútbol con turnos de una hora y pádel con turnos de una hora y media, con reservas confirmadas, pendientes, turnos fijos y un bloqueo por mantenimiento.',
+  },
+]
+---
+
+<section id="panel" class="section panel" aria-labelledby="panel-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow caption-1">Lo que ves vos</p>
+      <h2 id="panel-title" class="heading-2">Todo el día del club en una pantalla</h2>
+      <p class="title-2 muted">
+        Sin cuaderno y sin buscar en los chats. Abrís el panel y sabés cómo viene el día.
+      </p>
+    </div>
+
+    <div class="views">
+      {views.map((view) => (
+        <figure class="view reveal">
+          <div class="browser">
+            <div class="browser-bar" aria-hidden="true">
+              <span class="browser-dots"><i></i><i></i><i></i></span>
+              <span class="browser-url mono caption-4">{view.url}</span>
+            </div>
+            <Image
+              src={view.image}
+              alt={view.alt}
+              widths={[480, 720, 960, 1440, 2160]}
+              sizes="(min-width: 1264px) 1200px, calc(100vw - 32px)"
+            />
+          </div>
+          <figcaption class="view-caption">
+            <h3 class="heading-6">{view.title}</h3>
+            <p class="body-3 muted">{view.text}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .views {
+    display: grid;
+    gap: var(--s-800);
+  }
+
+  .view {
+    margin: 0;
+    display: grid;
+    gap: var(--s-300);
+  }
+
+  .view-caption {
+    display: grid;
+    gap: var(--s-75);
+    max-width: 680px;
+  }
+
+  @media (min-width: 1024px) {
+    .view-caption {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: var(--s-400);
+      max-width: none;
+      align-items: baseline;
+    }
+  }
+</style>

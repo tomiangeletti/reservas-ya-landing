@@ -1,56 +1,176 @@
 ---
-const features = [
-  {
-    number: 'A / RESERVAS',
-    title: 'Reservas online sin vueltas',
-    description:
-      'Un flujo corto para elegir cancha, fecha y horario desde cualquier dispositivo.',
-    icon: `<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M8 14h.01M12 14h.01M16 14h.01" stroke-linecap="round"/></svg>`,
-  },
-  {
-    number: 'B / CONTROL',
-    title: 'Un panel para ver todo',
-    description:
-      'Revisá reservas pendientes, confirmadas y el movimiento de tu club en un solo lugar.',
-    icon: `<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5M4 19h17M8 16v-4M12 16V8M16 16v-7M20 16v-3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  },
-  {
-    number: 'C / FLEXIBILIDAD',
-    title: 'Horarios que se adaptan',
-    description:
-      'Configurá canchas, turnos fijos y bloqueos puntuales según tu forma de trabajar.',
-    icon: `<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" stroke-linecap="round"/></svg>`,
-  },
-]
+import { Image } from 'astro:assets'
+import Icon from './Icon.astro'
+import DemoButton from './DemoButton.astro'
+import configCanchas from '../assets/screenshots/config-canchas.webp'
 ---
 
-<section class="dark-section reveal">
-  <div class="container dark-inner" id="funciones">
-    <div class="dark-header">
-      <div>
-        <p class="kicker dark-label">02 / Lo importante</p>
-        <h2>
-          Todo lo que necesitás.
-          <br />
-          <span>Nada de más.</span>
-        </h2>
-      </div>
-      <p>
-        Diseñado para resolver el día a día de un club, no para llenarlo de
-        botones.
-      </p>
+<section id="funciones" class="section features" aria-labelledby="features-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow caption-1">Funciones</p>
+      <h2 id="features-title" class="heading-2">Lo que hace por vos, sin vueltas</h2>
     </div>
-    <div class="feature-row">
-      {
-        features.map((feature) => (
-          <article class="dark-feature">
-            <span class="dark-feature-number">{feature.number}</span>
-            <div class="dark-icon" set:html={feature.icon} />
-            <h3>{feature.title}</h3>
-            <p>{feature.description}</p>
-          </article>
-        ))
-      }
+
+    <div class="bento">
+      <article class="card card-wide reveal">
+        <div class="card-copy">
+          <Icon name="sliders-horizontal" size={24} class="card-icon" />
+          <h3 class="heading-6">Cada cancha con sus reglas</h3>
+          <p class="body-3 muted">
+            Precio, seña, horario y duración de turno propios. Pádel de <span class="mono">90 min</span> y fútbol de <span class="mono">60</span> en el mismo complejo.
+          </p>
+        </div>
+        <div class="card-shot">
+          <Image
+            src={configCanchas}
+            alt="Configuración de canchas: Fútbol 5 a $45.000 sin seña con turnos de 1 hora, y tres canchas de pádel con seña y turnos de 1 hora 30."
+            widths={[480, 720, 960, 1760]}
+            sizes="(min-width: 1024px) 640px, calc(100vw - 64px)"
+          />
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <Icon name="timer" size={24} class="card-icon" />
+        <h3 class="heading-6">Señas sin perseguir a nadie</h3>
+        <p class="body-3 muted">
+          La reserva queda pendiente hasta que confirmás la transferencia. Si nadie
+          la confirma en <span class="mono">30 min</span>, vence sola y el horario se libera.
+        </p>
+      </article>
+
+      <article class="card reveal" style="--delay: 80ms">
+        <Icon name="lightning" size={24} class="card-icon" />
+        <h3 class="heading-6">Canchas sin seña</h3>
+        <p class="body-3 muted">
+          Si la seña es <span class="mono">$0</span>, el turno queda confirmado al instante.
+        </p>
+      </article>
+
+      <article class="card reveal" style="--delay: 160ms">
+        <Icon name="repeat" size={24} class="card-icon" />
+        <h3 class="heading-6">Turnos fijos y bloqueos</h3>
+        <p class="body-3 muted">
+          Los fijos semanales los cargás una vez. Bloqueás horarios puntuales para un
+          torneo o mantenimiento.
+        </p>
+      </article>
+
+      <article class="card reveal">
+        <Icon name="shield-check" size={24} class="card-icon" />
+        <h3 class="heading-6">Nunca dos veces el mismo turno</h3>
+        <p class="body-3 muted">
+          Si dos personas van por el mismo horario, solo una lo consigue. El sistema no
+          deja reservarlo dos veces.
+        </p>
+      </article>
+
+      <article class="card reveal" style="--delay: 80ms">
+        <Icon name="storefront" size={24} class="card-icon" />
+        <h3 class="heading-6">Con tu marca</h3>
+        <p class="body-3 muted">
+          Tu logo y tu propia página en <span class="mono">tuclub.reservas-ya.com.ar</span>, lista para compartir.
+        </p>
+      </article>
+
+      <article class="card reveal" style="--delay: 160ms">
+        <Icon name="device-mobile" size={24} class="card-icon" />
+        <h3 class="heading-6">Precio y seña a la vista</h3>
+        <p class="body-3 muted">
+          El jugador ve cuánto sale y cuánto tiene que señar antes de reservar. Menos
+          preguntas por chat.
+        </p>
+      </article>
+    </div>
+
+    <div class="features-cta reveal">
+      <p class="heading-5">¿Lo querés ver con las canchas de tu complejo?</p>
+      <DemoButton size="lg" />
     </div>
   </div>
 </section>
+
+<style>
+  .bento {
+    display: grid;
+    gap: var(--s-200);
+  }
+
+  .card {
+    display: grid;
+    align-content: start;
+    gap: var(--s-100);
+    padding: var(--s-300);
+    border: 1px solid var(--border);
+    border-radius: var(--r-2xl);
+    background: var(--panel);
+  }
+
+  .card :global(.card-icon) {
+    margin-bottom: var(--s-100);
+    color: var(--green);
+  }
+
+  .card-wide {
+    gap: var(--s-300);
+  }
+
+  .card-copy {
+    display: grid;
+    gap: var(--s-100);
+    align-content: start;
+  }
+
+  /* Nested radius formula gives 16 − 24 < 2, so the shot keeps its own small radius. */
+  .card-shot {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+  }
+
+  @media (min-width: 640px) {
+    .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card-wide {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .bento {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--s-300);
+    }
+
+    .card {
+      padding: var(--s-400);
+    }
+
+    .card-wide {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: center;
+      gap: var(--s-500);
+    }
+  }
+
+  .features-cta {
+    display: grid;
+    justify-items: start;
+    gap: var(--s-300);
+    margin-top: var(--s-700);
+  }
+
+  @media (min-width: 768px) {
+    .features-cta {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      padding: var(--s-400);
+      border: 1px solid var(--border);
+      border-radius: var(--r-2xl);
+      background: var(--panel);
+    }
+  }
+</style>

@@ -1,49 +1,66 @@
 ---
 import Logo from './Logo.astro'
+import { DEMO_URL } from '../lib/site'
+
+const year = new Date().getFullYear()
 ---
 
-<footer class="site-footer">
-  <div class="container footer-grid">
+<footer class="footer">
+  <div class="container footer-inner">
     <div class="footer-brand">
       <Logo />
-      <p>
-        La forma clara de ordenar los turnos de tu club. Menos mensajes, más
-        partidos.
-      </p>
-      <a
-        class="button button-dark"
-        href="https://wa.me/542215630135"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Hablemos por WhatsApp <span>&rarr;</span>
-      </a>
+      <p class="caption-2 muted">Reservas de turnos para complejos deportivos. Hecho en La Plata.</p>
     </div>
-    <nav class="footer-col" aria-label="Producto">
-      <span class="footer-title">Producto</span>
-      <a href="#producto">La idea</a>
-      <a href="#funciones">Funciones</a>
-      <a href="#como-funciona">Cómo funciona</a>
-      <a href="/planes">Empezar</a>
+
+    <nav class="footer-links" aria-label="Pie de página">
+      <a class="caption-1" href={DEMO_URL} target="_blank" rel="noopener">WhatsApp</a>
+      <a class="caption-1" href="/terminos-y-condiciones">Términos y condiciones</a>
     </nav>
-    <nav class="footer-col" aria-label="Legal">
-      <span class="footer-title">Legal</span>
-      <a href="/privacidad">Privacidad</a>
-      <a href="/terminos-y-condiciones">Términos y condiciones</a>
-    </nav>
-    <div class="footer-col">
-      <span class="footer-title">Contacto</span>
-      <a
-        href="https://wa.me/542215630135"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        WhatsApp
-      </a>
-    </div>
-  </div>
-  <div class="container footer-bottom">
-    <span>&copy; 2026 ReservasYa &mdash; Turnos online para clubes</span>
-    <span>Desarrollado por <a href="https://github.com/tomiangeletti" target="_blank" rel="noopener noreferrer">Tomas Angeletti</a></span>
+
+    <p class="footer-copy caption-2 muted">© {year} Reservas ya</p>
   </div>
 </footer>
+
+<style>
+  .footer {
+    padding-block: var(--s-600);
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-inner {
+    display: grid;
+    gap: var(--s-300);
+  }
+
+  .footer-brand {
+    display: grid;
+    gap: var(--s-100);
+    justify-items: start;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-75) var(--s-300);
+  }
+
+  .footer-links a {
+    color: var(--muted);
+    transition: color 300ms var(--ease);
+  }
+
+  .footer-links a:hover {
+    color: var(--text);
+  }
+
+  @media (min-width: 768px) {
+    .footer-inner {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+
+    .footer-copy {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -1,11 +1,47 @@
-<section class="final-cta container reveal" id="empezar">
-  <h2>
-    Tu club merece una agenda que <span>funcione.</span>
-  </h2>
-  <a
-    class="button button-dark"
-    href="/planes"
-  >
-    Quiero probarlo <span>&rarr;</span>
-  </a>
+---
+import DemoButton from './DemoButton.astro'
+---
+
+<section class="section final" data-final-cta aria-labelledby="final-title">
+  <div class="container">
+    <div class="final-box reveal">
+      <h2 id="final-title" class="heading-1">
+        <span class="nowrap">Dejá el cuaderno</span> <span class="nowrap">de turnos.</span><br />
+        <span class="nowrap">Que reserven solos.</span>
+      </h2>
+      <p class="title-2 muted">
+        Te muestro cómo quedaría con las canchas de tu complejo. Son unos minutos por WhatsApp.
+      </p>
+      <DemoButton size="lg" />
+      <p class="caption-2 muted">14 días de prueba gratis.</p>
+    </div>
+  </div>
 </section>
+
+<style>
+  .final-box {
+    display: grid;
+    justify-items: center;
+    gap: var(--s-300);
+    padding: var(--s-700) var(--s-300);
+    border: 1px solid var(--border);
+    border-radius: var(--r-3xl);
+    background: var(--panel);
+    text-align: center;
+  }
+
+  .final-box h2,
+  .final-box > p:first-of-type {
+    max-width: 680px;
+  }
+
+  .final-box > p:last-child {
+    margin-top: calc(var(--s-100) * -1);
+  }
+
+  @media (min-width: 768px) {
+    .final-box {
+      padding: var(--s-900) var(--s-600);
+    }
+  }
+</style>
